@@ -26,7 +26,7 @@ public class EmployerService : IEmployerService
         return await _employerRepository.GetByIdAsync(id);
     }
 
-    public async Task<int> GetEmployerIdByName(string employerName)
+    public async Task<int?> GetEmployerIdByName(string employerName)
     {
         _logger.LogInformation("Retrieving employer id for {Name}", employerName);
         return await _employerRepository.GetIdByNameAsync(employerName);

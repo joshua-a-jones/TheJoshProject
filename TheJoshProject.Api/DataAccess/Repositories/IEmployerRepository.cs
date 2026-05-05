@@ -6,5 +6,5 @@ public interface IEmployerRepository
 {
     Task<List<Employer>> GetAllAsync();
     Task<Employer?> GetByIdAsync(int id);
-    Task<int> GetIdByNameAsync(string employerName);
+    Task<int?> GetIdByNameAsync(string employerName);
 }

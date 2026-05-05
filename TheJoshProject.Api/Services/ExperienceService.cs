@@ -27,7 +27,7 @@ public class ExperienceService : IExperienceService
         return await _experienceRepository.GetByIdAsync(id);
     }
 
-    public async Task<int> GetExperienceIdByEmployerAndJob(string employerName, string jobTitle)
+    public async Task<int?> GetExperienceIdByEmployerAndJob(string employerName, string jobTitle)
     {
         _logger.LogInformation(
             "Retrieving experience id for employer {EmployerName} and job {JobTitle}",
