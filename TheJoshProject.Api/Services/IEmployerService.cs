@@ -5,5 +5,5 @@ public interface IEmployerService
 {
     Task<List<Employer>> GetAllEmployers();
     Task<Employer?> GetEmployer(int id);
-    Task<int> GetEmployerIdByName(string employerName);
+    Task<int?> GetEmployerIdByName(string employerName);
 }

@@ -24,7 +24,7 @@ public class EmployerRepository : IEmployerRepository
         return _repo.GetDataAsync<Employer>(sql, new { Id = id });
     }
 
-    public Task<int> GetIdByNameAsync(string employerName)
+    public Task<int?> GetIdByNameAsync(string employerName)
     {
         const string sql = "SELECT EmployerId FROM Employer WHERE EmployerName = @EmployerName";
         return _repo.GetDataAsync<int>(sql, new { EmployerName = employerName });

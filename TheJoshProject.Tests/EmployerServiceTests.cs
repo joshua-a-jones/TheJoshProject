@@ -54,7 +54,7 @@ public class EmployerServiceTests
         var result = await service.GetEmployerIdByName("Umbrella");
 
         // Assert
-        Assert.Equal(4, result);
+        Assert.Equal<int?>(4, result);
         repoMock.Verify(r => r.GetIdByNameAsync("Umbrella"), Times.Once);
     }
 }

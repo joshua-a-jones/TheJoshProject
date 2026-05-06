@@ -3,6 +3,8 @@ using System.Data;
 using Dapper;
 using TheJoshProject.Api.DataAccess;
 
+namespace TheJoshProject.Api.DataAccess;
+
 public class SqlRepository : IRepository
 {
     private readonly IDbConnection _db;

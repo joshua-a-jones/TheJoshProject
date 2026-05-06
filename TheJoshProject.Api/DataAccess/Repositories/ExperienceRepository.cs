@@ -29,7 +29,7 @@ public class ExperienceRepository : IExperienceRepository
         return _repo.GetDataAsync<Experience>(sql, new { Id = id });
     }
 
-    public Task<int> GetIdByEmployerAndJobAsync(string employerName, string jobTitle)
+    public Task<int?> GetIdByEmployerAndJobAsync(string employerName, string jobTitle)
     {
         const string sql = @"            
             SELECT ex.ExperienceId FROM Experience ex

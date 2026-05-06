@@ -20,6 +20,7 @@ public class ExperienceServiceTests
                 ExperienceId = 1,
                 EmployerName = "Example",
                 JobTitle = "Dev",
+                JobDescription = "Example job",
                 StartDate = DateTime.UtcNow
             }
         };
@@ -44,6 +45,7 @@ public class ExperienceServiceTests
             ExperienceId = 2,
             EmployerName = "ACME",
             JobTitle = "QA",
+            JobDescription = "QA job",
             StartDate = DateTime.UtcNow
         };
         repoMock.Setup(r => r.GetByIdAsync(It.IsAny<int>())).ReturnsAsync(expected);
@@ -69,7 +71,7 @@ public class ExperienceServiceTests
         var result = await service.GetExperienceIdByEmployerAndJob("ACME", "Dev");
 
         // Assert
-        Assert.Equal(99, result);
+        Assert.Equal<int?>(99, result);
         repoMock.Verify(r => r.GetIdByEmployerAndJobAsync("ACME", "Dev"), Times.Once);
     }
 }
