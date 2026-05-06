@@ -71,7 +71,7 @@ public class ExperienceServiceTests
         var result = await service.GetExperienceIdByEmployerAndJob("ACME", "Dev");
 
         // Assert
-        Assert.Equal(99, result);
+        Assert.Equal<int?>(99, result);
         repoMock.Verify(r => r.GetIdByEmployerAndJobAsync("ACME", "Dev"), Times.Once);
     }
 }
